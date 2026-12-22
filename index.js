@@ -5,7 +5,7 @@ app.get("/", (req, res) => res.send("Hello, world!"));
 
 app.get("/teams", (req, res) => res.json([{ name: "Team A" }, { name: "Team B" }]));
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, (error) => {
   // This is important!
   // Without this, any startup errors will silently fail

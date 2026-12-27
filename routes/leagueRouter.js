@@ -1,6 +1,9 @@
 const { Router } = require("express");
 
 const leagueRouter = Router();
+let leagues = [{id: 1, name: "FDL", teams:[{id: 1, name: "Dragons"}, {id: 2, name: "Unicorns"}]}, 
+                {id: 2, name: "MLE", teams: []}, 
+                {id: 3, name: "RLCS", teams: []}];
 
 leagueRouter.get("/", (req, res) => {
   res.send("List of leagues");
@@ -13,6 +16,7 @@ leagueRouter.post("/new", (req, res) => {
 });
 leagueRouter.get("/:leagueId", (req, res) => {
     const { leagueId } = req.params;
-    res.send(`Details of league with ID ${leagueId}`);
+    const league = leagues.find(l => l.id === Number(leagueId));
+    return res.send(league);
 });
 module.exports = leagueRouter;

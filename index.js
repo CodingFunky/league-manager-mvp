@@ -7,12 +7,12 @@ const teamRouter = require("./routes/teamRouter");
 app.get("/", (req, res) => res.send("Hello, world!"));
 app.get("/sign-up", (req, res) => res.send("Sign up page"));
 app.post("/sign-up", (req, res) => res.send("Sign up form submitted"));
-app.get("/login", (req, res) => res.send("Login page"));
-app.post("/login", (req, res) => res.send("Login form submitted"));
-app.post("/logout", (req, res) => res.send("Logout form submitted"));
-app.use("/league", leagueRouter);
-app.use("/match", matchRouter);
-app.use("/team", teamRouter);
+app.get("/log-in", (req, res) => res.send("Login page"));
+app.post("/log-in", (req, res) => res.send("Login form submitted"));
+app.post("/log-out", (req, res) => res.send("Logout form submitted"));
+app.use("/leagues", leagueRouter);
+app.use("/matches", matchRouter);
+app.use("/teams", teamRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, (error) => { 

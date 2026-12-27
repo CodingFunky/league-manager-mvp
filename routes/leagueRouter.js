@@ -17,6 +17,9 @@ leagueRouter.post("/new", (req, res) => {
 leagueRouter.get("/:leagueId", (req, res) => {
     const { leagueId } = req.params;
     const league = leagues.find(l => l.id === Number(leagueId));
+    if (!league) {
+        return res.status(404).send("League not found");
+    }
     return res.send(league);
 });
 module.exports = leagueRouter;

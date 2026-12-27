@@ -20,6 +20,6 @@ leagueRouter.get("/:leagueId", (req, res) => {
     if (!league) {
         return res.status(404).send("League not found");
     }
-    return res.send(league);
+    return res.send(league.name);
 });
 module.exports = leagueRouter;

@@ -1,5 +1,6 @@
 const express = require("express");
 const app = express();
+app.set("view engine", "ejs");
 const leagueRouter = require("./routes/leagueRouter");
 const matchRouter = require("./routes/matchRouter");
 const teamRouter = require("./routes/teamRouter");

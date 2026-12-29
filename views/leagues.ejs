@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leagues</title>
+  </head>
+  <body>
+    <main>
+      <h1>Leagues</h1>
+
+      <% if (leagues.length === 0) { %>
+        <p>No leagues have been created yet.</p>
+      <% } else { %>
+        <ul>
+          <% leagues.forEach((league) => { %>
+            <li>
+              <a href="/leagues/<%= league.id %>"><%= league.name %></a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </main>
+  </body>
+</html>

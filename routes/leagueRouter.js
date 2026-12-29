@@ -6,7 +6,7 @@ let leagues = [{id: 1, name: "FDL", teams:[{id: 1, name: "Dragons"}, {id: 2, nam
                 {id: 3, name: "RLCS", teams: []}];
 
 leagueRouter.get("/", (req, res) => {
-  res.send("List of leagues");
+  res.render("leagues", { leagues });
 });
 leagueRouter.get("/new", (req, res) => {
   res.send("Create a new league page");
